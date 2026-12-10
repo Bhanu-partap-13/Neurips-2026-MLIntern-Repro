@@ -1,0 +1,13 @@
+{
+  "job_flavor": "cpu-basic",
+  "job_gpu_count": "0",
+  "job_id": "6b118c1beac0109646ac4d73",
+  "job_url": "https://huggingface.co/jobs/bhanu13/6b118c1beac0109646ac4d73",
+  "packages": {
+    "huggingface-hub": "2.5.0",
+    "matplotlib": "3.10.8",
+    "pandas": "3.0.1"
+  },
+  "platform": "Linux-6.12.115-140.210.amzn2023.x86_64-x86_64-with-glibc2.36",
+  "python": "3.11.2"
+}

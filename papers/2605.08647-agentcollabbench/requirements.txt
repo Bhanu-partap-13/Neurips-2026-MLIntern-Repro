@@ -1,0 +1,4 @@
+# Dependencies for the 25-task pilot.
+# The PEP 723 header in pilot25_hf.py is authoritative for `hf jobs uv run`;
+# this file mirrors it for local/manual use.
+openai>=1.0

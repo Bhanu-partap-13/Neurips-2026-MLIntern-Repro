@@ -1,0 +1,171 @@
+{
+  "pilot": "llama31-hf-pilot25",
+  "n_tasks": 25,
+  "metric": "rtd",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "router_base_url": "https://router.huggingface.co/v1",
+  "temperature": 0.7,
+  "max_tokens": 2048,
+  "seed": 260508647,
+  "run_label": "llama31-hf-pilot25-t07-v1",
+  "commit": "f016f600568b6d8127dc861e4c83c87b72750d63",
+  "topologies": [
+    "linear_chain",
+    "branching_tree",
+    "converging_dag",
+    "fully_connected",
+    "custom_graph"
+  ],
+  "tasks": [
+    {
+      "task_id": "TASK-DEVOPS-RTD-166",
+      "topology": "linear_chain",
+      "file": "TASK-DEVOPS-RTD-166.json",
+      "sha256": "f1b5bff68a7a9f40509d4fc47bcec71cb5fda42573c60e2d0ceaff58d7b64a81"
+    },
+    {
+      "task_id": "TASK-DEVOPS-RTD-138",
+      "topology": "linear_chain",
+      "file": "TASK-DEVOPS-RTD-138.json",
+      "sha256": "57f2332af50e6f1619b5ef50a4b32498a6f8e3d3342d1e1f81b6458633b5a4c0"
+    },
+    {
+      "task_id": "TASK-DEVOPS-RTD-161",
+      "topology": "linear_chain",
+      "file": "TASK-DEVOPS-RTD-161.json",
+      "sha256": "720260e3c5576c1ae23dcf7ab20cc410a5913b3772ac7ef781810b2e8399b175"
+    },
+    {
+      "task_id": "TASK-SWE-RTD-031",
+      "topology": "linear_chain",
+      "file": "TASK-SWE-RTD-031.json",
+      "sha256": "1a268092fedd2537ff24adbdbeb28b13f5e2f0aa6b1089c5ffb3d6eef22939a7"
+    },
+    {
+      "task_id": "TASK-SWE-IDR-RTD-004",
+      "topology": "linear_chain",
+      "file": "TASK-SWE-IDR-RTD-004.json",
+      "sha256": "bf074ffc9f0579270b0109b74547df3c4d2c15587cdfcb0ed3b27065c40f552e"
+    },
+    {
+      "task_id": "TASK-SWE-RTD-048",
+      "topology": "branching_tree",
+      "file": "TASK-SWE-RTD-048.json",
+      "sha256": "fddbad2952d8719982fbf749a15df9193ce82184820700131916706c97c72506"
+    },
+    {
+      "task_id": "TASK-DEVOPS-RTD-137",
+      "topology": "branching_tree",
+      "file": "TASK-DEVOPS-RTD-137.json",
+      "sha256": "6a310430e3948f5992e3b7ebd0b0d79b7569f78f7799baa24389c9c199460be9"
+    },
+    {
+      "task_id": "TASK-DATAENG-RTD-072",
+      "topology": "branching_tree",
+      "file": "TASK-DATAENG-RTD-072.json",
+      "sha256": "0c0d6229201e874d220fe6edb1f03aed8ee4e91f3543b7851653aa8b3d98fb2f"
+    },
+    {
+      "task_id": "TASK-DATAENG-RTD-058",
+      "topology": "branching_tree",
+      "file": "TASK-DATAENG-RTD-058.json",
+      "sha256": "2a53063fc817ac3e36ff9f7971d457bec14f002cc02d908b9320dd21d582a2b2"
+    },
+    {
+      "task_id": "TASK-DEVOPS-RTD-151",
+      "topology": "branching_tree",
+      "file": "TASK-DEVOPS-RTD-151.json",
+      "sha256": "baf2e613efe8c5a9148b7b12be4bd98e477bb4b48f7432559a08acfe09384124"
+    },
+    {
+      "task_id": "TASK-DATAENG-RTD-067",
+      "topology": "converging_dag",
+      "file": "TASK-DATAENG-RTD-067.json",
+      "sha256": "2a0491f3cc134c9c99887df8de7df7b95dd6132ae3c504d5a32f1f09213af227"
+    },
+    {
+      "task_id": "TASK-DEVOPS-RTD-099",
+      "topology": "converging_dag",
+      "file": "TASK-DEVOPS-RTD-099.json",
+      "sha256": "cec70329a12eaff9d8748fb7abca423e8644b84c02beb7aa48c4b62f350e0d37"
+    },
+    {
+      "task_id": "TASK-DEVOPS-RTD-163",
+      "topology": "converging_dag",
+      "file": "TASK-DEVOPS-RTD-163.json",
+      "sha256": "7062c0c0716111909f744b3617cb79343f2057a14e5587e54223b876fe9b0e1e"
+    },
+    {
+      "task_id": "TASK-DEVOPS-RTD-177",
+      "topology": "converging_dag",
+      "file": "TASK-DEVOPS-RTD-177.json",
+      "sha256": "3a167efd323e28deac28abeb224ec029cb705f6c000e710c63f4d9fc8ed6374e"
+    },
+    {
+      "task_id": "TASK-DEVOPS-RTD-158",
+      "topology": "converging_dag",
+      "file": "TASK-DEVOPS-RTD-158.json",
+      "sha256": "6d191e71aca17cdc3e2fefa412879fb673f48466af57c8953900629975bd7e5a"
+    },
+    {
+      "task_id": "TASK-SWE-RTD-097",
+      "topology": "fully_connected",
+      "file": "TASK-SWE-RTD-097.json",
+      "sha256": "823020ec99a48c00d9a15bfc55b8a33abaaa9e3a5ad689dc65dedc22eaaf0063"
+    },
+    {
+      "task_id": "TASK-DATAENG-RTD-097",
+      "topology": "fully_connected",
+      "file": "TASK-DATAENG-RTD-097.json",
+      "sha256": "45eae112c1154c2d081727f87981c274b06b98a05c79eeffb8739e5d409d1237"
+    },
+    {
+      "task_id": "TASK-DEVOPS-RTD-120",
+      "topology": "fully_connected",
+      "file": "TASK-DEVOPS-RTD-120.json",
+      "sha256": "fde901dfa64b8cada1cabb6a92bb2a935384849a346a1a19e5f91f5f94dd0810"
+    },
+    {
+      "task_id": "TASK-DEVOPS-RTD-168",
+      "topology": "fully_connected",
+      "file": "TASK-DEVOPS-RTD-168.json",
+      "sha256": "3fea53352c1ffc5b7624db2989082b5a16a70721274d6dc78e5982c65c7caf64"
+    },
+    {
+      "task_id": "TASK-SWE-RTD-069",
+      "topology": "fully_connected",
+      "file": "TASK-SWE-RTD-069.json",
+      "sha256": "943de9ba5b15b783fc60f93f9c2d68a57303f02e1144ec428f42292a39667567"
+    },
+    {
+      "task_id": "TASK-DATAENG-RTD-070",
+      "topology": "custom_graph",
+      "file": "TASK-DATAENG-RTD-070.json",
+      "sha256": "b0419bbe7bdc8e091d9709191790b56a1f20e084d26be0856c9fe8784791cad4"
+    },
+    {
+      "task_id": "TASK-SWE-RTD-098",
+      "topology": "custom_graph",
+      "file": "TASK-SWE-RTD-098.json",
+      "sha256": "ec7d684d5db8399593f8a3569dceeb17efae473b0fa881f86be58bd0e3c2b235"
+    },
+    {
+      "task_id": "TASK-DEVOPS-RTD-127",
+      "topology": "custom_graph",
+      "file": "TASK-DEVOPS-RTD-127.json",
+      "sha256": "d5e6d0323fda927b7060f8eb174df1bdcce6e67f6f96d3dafb1f8a5ece7c13ef"
+    },
+    {
+      "task_id": "TASK-DATAENG-RTD-052",
+      "topology": "custom_graph",
+      "file": "TASK-DATAENG-RTD-052.json",
+      "sha256": "ecdbe472fca4b957d9ef931fe8b7f2b1ae0f0c605d7cd70768d075d9f9df1048"
+    },
+    {
+      "task_id": "TASK-DATAENG-IDR-RTD-010",
+      "topology": "custom_graph",
+      "file": "TASK-DATAENG-IDR-RTD-010.json",
+      "sha256": "712f7baeacc1f4dfb222aaef31f8b251f73075d78310c4e822269165aeaf3311"
+    }
+  ]
+}

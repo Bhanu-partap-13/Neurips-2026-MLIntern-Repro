@@ -1,0 +1,26 @@
+{
+  "python_version": "3.12.3",
+  "torch": null,
+  "transformers": null,
+  "datasets": "4.4.2",
+  "huggingface-hub": "1.33.0",
+  "openai": null,
+  "model::planner": {
+    "repo_id": "RecursiveMAS/Sequential-Light-Planner-Qwen3-1.7B",
+    "sha": "bbd3c3e5dc1f6691a95f2c9f97ac2d47170e6dbf"
+  },
+  "model::critic": {
+    "repo_id": "RecursiveMAS/Sequential-Light-Critic-Llama3.2-1B",
+    "sha": "846c4e37bcefc539b906de26332b23c297500deb"
+  },
+  "model::solver": {
+    "repo_id": "RecursiveMAS/Sequential-Light-Solver-Qwen2.5-Math-1.5B",
+    "sha": "015b9f732cbdd0c0872ea9c030432575c4c28afd"
+  },
+  "model::outer": {
+    "repo_id": "RecursiveMAS/Sequential-Light-Outerlinks",
+    "sha": "0520480c0ebf2ffb965b0194f8dc7d3e3c6cc01b"
+  },
+  "dataset::HuggingFaceH4/MATH-500": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+  "dataset::evalplus/mbppplus": "b2d74c91837c3f2a20c1299ae98133cbe7cfa077"
+}

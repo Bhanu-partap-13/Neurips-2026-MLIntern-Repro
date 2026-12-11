@@ -1,0 +1,33 @@
+{
+  "run_label": "recursivemas-pilot10-s0-v1",
+  "paper": "arXiv:2604.25917 Recursive Multi-Agent Systems",
+  "authors_repo": {
+    "url": "https://github.com/RecursiveMAS/RecursiveMAS",
+    "commit": "cbfcaab56c9a8f660a9be598750b4ff3cd762056",
+    "verify": "git rev-parse HEAD == cbfcaab56c9a8f660a9be598750b4ff3cd762056"
+  },
+  "pilot": {
+    "style": "sequential_light",
+    "recursion_rounds": 3,
+    "seed": 0,
+    "n_samples": 5,
+    "datasets": ["math500", "mbppplus"],
+    "arms": ["recursivemas", "text_recursive"],
+    "models": {
+      "planner": "Qwen/Qwen3-1.7B",
+      "critic": "meta-llama/Llama-3.2-1B-Instruct",
+      "solver": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+      "outer": "RecursiveMAS/Sequential-Light-Outerlinks"
+    },
+    "note": "Released checkpoints are a pilot approximation unless proven to be the exact task-specific Table 2 checkpoints."
+  },
+  "instrumentation": {
+    "traces": "traces.jsonl",
+    "task_results": "task_results.jsonl",
+    "aggregate": "aggregate.json",
+    "errors": "errors.jsonl",
+    "runtime": "runtime.json",
+    "cost": "cost.json",
+    "api_calls_fields": ["requested_model", "returned_model", "resolved_provider", "input_tokens", "output_tokens", "latency_seconds", "error"]
+  }
+}

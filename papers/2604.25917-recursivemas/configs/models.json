@@ -1,0 +1,10 @@
+{
+  "style": "sequential_light",
+  "released_checkpoints": {
+    "planner": "RecursiveMAS/Sequential-Light-Planner-Qwen3-1.7B",
+    "critic": "RecursiveMAS/Sequential-Light-Critic-Llama3.2-1B",
+    "solver": "RecursiveMAS/Sequential-Light-Solver-Qwen2.5-Math-1.5B",
+    "outer": "RecursiveMAS/Sequential-Light-Outerlinks"
+  },
+  "note": "Released Light checkpoints are plug-and-play; the paper's Table 2 numbers may come from task-specific training (see reports/deviations.md)."
+}

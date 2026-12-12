@@ -7,6 +7,8 @@ RecursiveMAS lets a Planner, Critic, and Solver pass compact internal signals. T
 ## Reproduce and inspect
 
 - `scripts/run_pilot.py` is the end-to-end pilot runner. `scripts/evaluate_*.py` and `aggregate_results.py` score and summarize predictions; `configs/` holds the recorded settings.
+- [`results.json`](results.json) separates the paper's Table 2 numbers from the smaller validated pilot and records the inconclusive verdict.
+- `pyproject.toml` and `uv.lock` resolve dependencies for future reruns. The lock was generated after the reported Job; the exact executed Torch and Transformers versions remain unknown.
 - The [Hugging Face Space](https://huggingface.co/spaces/bhanu13/2604.25917-recursivemas-repro) explains the method and separates paper and pilot results.
 - The [results dataset](https://huggingface.co/datasets/bhanu13/2604.25917-recursivemas-results/tree/main/runs/pilot10-s0-v2) holds 20 task-arm predictions, traces, aggregate, integrity report, and logs. The [validated Job](https://huggingface.co/jobs/bhanu13/6b1559b95f905d9800607345) is the run record.
 - [Paper](https://arxiv.org/abs/2604.25917) · [authors' code](https://github.com/RecursiveMAS/RecursiveMAS).

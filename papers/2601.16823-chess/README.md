@@ -7,6 +7,7 @@ The paper tests whether language models can make legal moves in familiar chess p
 ## Reproduce and inspect
 
 - `reproduce.py` is the end-to-end evaluation script. Its PEP 723 header and `environment.json` document the software environment.
+- `pyproject.toml` and `uv.lock` resolve the dependencies for future reruns. The lock was generated after the reported Job and is not a record of that Job's complete environment.
 - The [paper-versus-replay comparison](https://huggingface.co/spaces/bhanu13/2601.16823-chess-repro/blob/main/comparison.csv) and [machine-readable verdict](https://huggingface.co/spaces/bhanu13/2601.16823-chess-repro/blob/main/results.json) are hosted on Hugging Face.
 - The [Hugging Face Space](https://huggingface.co/spaces/bhanu13/2601.16823-chess-repro) hosts the interactive explainer, research report, and figures.
 - The [Hugging Face results dataset](https://huggingface.co/datasets/bhanu13/2601.16823-chess-results) holds complete outputs and logs, including failed attempts. The [agent trace dataset](https://huggingface.co/datasets/bhanu13/2601.16823-chess-agent-trace) documents the research session.

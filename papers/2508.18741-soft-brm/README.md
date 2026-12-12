@@ -16,6 +16,7 @@ The follow-up uses `T=80,000` at `n ∈ {3200, 6400}` and is **outside the main 
 
 - [`protocol.md`](protocol.md) records the paper settings, pinned author revision, data regimes, metric, deviations, and integrity checks.
 - [`runner_seed2.py`](runner_seed2.py) is the provenance-recording runner for an additional independent seed; [`verify.py`](verify.py) independently recomputes the claim checks from downloaded raw artifacts. [`requirements.txt`](requirements.txt) pins the software used by the wrapper.
+- [`pyproject.toml`](pyproject.toml) and [`uv.lock`](uv.lock) resolve dependencies for future reruns. The lock was generated after the reported Jobs and does not claim to record their complete environments.
 - The [results dataset](https://huggingface.co/datasets/bhanu13/2508.18741-soft-brm-results) hosts the raw per-repetition outputs, analysis, logs, and run evidence. Those files are intentionally not copied into GitHub.
 - [Paper](https://arxiv.org/abs/2508.18741v3) · [authors' code at the pinned revision](https://github.com/jajajang/soft-brm-stability/tree/9694ceb6a0213187a74880d7ace3773975bb3f95).
 

@@ -1,0 +1,9 @@
+[project]
+name = "agentcollab-repro-environment"
+version = "0.0.0"
+requires-python = ">=3.12"
+dependencies = [
+  "openai==3.65.0",
+  "huggingface-hub==2.6.0",
+  "pydantic==2.14.4",
+]

@@ -1,0 +1,22 @@
+{
+  "claim_id": "2604.25917/table-2",
+  "verdict": "inconclusive",
+  "reason": "The validated pilot has one seed and five examples per dataset, uses released reference checkpoints instead of reproducing task-specific training, and has no token metric. It cannot establish the paper's Table 2 accuracy or efficiency claims.",
+  "reported": {
+    "scope": "Paper Table 2, Light sequential system, three rounds, after task-specific training",
+    "math500": {"recursivemas_accuracy": 0.778, "text_baseline_accuracy": 0.691},
+    "mbppplus": {"recursivemas_accuracy": 0.374, "text_baseline_accuracy": 0.293},
+    "math500_tokens": {"recursivemas": 519, "text_baseline": 3059}
+  },
+  "measured": {
+    "scope": "Validated released-checkpoint pilot, seed 0, five tasks per dataset",
+    "math500": {"recursivemas_correct": 5, "text_baseline_correct": 4, "n_per_arm": 5},
+    "mbppplus": {"recursivemas_correct": 2, "text_baseline_correct": 2, "n_per_arm": 5},
+    "token_metric_available": false
+  },
+  "entrypoint": "scripts/run_pilot.py",
+  "hardware": "Hugging Face a10g-small Job",
+  "runtime_min": 17.05,
+  "job": "https://huggingface.co/jobs/bhanu13/6b1559b95f905d9800607345",
+  "pilot_aggregate": "https://huggingface.co/datasets/bhanu13/2604.25917-recursivemas-results/blob/main/runs/pilot10-s0-v2/aggregate.json"
+}

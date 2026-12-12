@@ -1,0 +1,7 @@
+# Exact package pins used by run_repro.py on HF Jobs (cpu-upgrade, Python 3.12.12)
+--extra-index-url https://download.pytorch.org/whl/cpu
+numpy==2.0.2
+torch==2.8.0+cpu
+scipy==1.13.1
+matplotlib==3.9.4
+huggingface_hub==2.5.0

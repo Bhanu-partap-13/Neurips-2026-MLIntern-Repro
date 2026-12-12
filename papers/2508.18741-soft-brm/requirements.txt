@@ -1,0 +1,6 @@
+# Pinned environment for the reproduction code in this Space (code/verify.py, code/runner.py).
+# The author experiment code ships no requirements file; these are the versions we validated
+# and ran every job with (see protocol.md, deviation 4).
+numpy==2.5.5
+matplotlib==3.11.2
+huggingface_hub==2.7.0

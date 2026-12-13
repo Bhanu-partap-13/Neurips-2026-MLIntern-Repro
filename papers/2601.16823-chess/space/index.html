@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Independent artifact replay and submission evidence for chess LLM generalization (arXiv 2601.16823v3).">
+  <title>Chess LLM Generalization · arXiv 2601.16823v3</title>
+  <link rel="stylesheet" href="explainer.css">
+  <style>
+    .submission-card{margin:18px 0}
+    .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:12px}
+    .sub-table{width:100%;border-collapse:collapse;font-size:.9rem}
+    .sub-table th,.sub-table td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+    .sub-table tr:last-child td{border-bottom:0}
+    .sub-table thead th{background:#f2f4ee;font-size:.77rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+    .sub-table td.item-name{font-weight:800;white-space:nowrap;width:135px;color:var(--ink)}
+    .sub-table code{background:#eef1ec;padding:2px 6px;border-radius:5px;font-size:.84em}
+    .num-col{text-align:right;font-variant-numeric:tabular-nums}
+    .sub-table th.num-col{text-align:right}
+    @media(max-width:500px){.sub-table td.item-name{white-space:normal;width:auto}}
+  </style>
+<link rel="stylesheet" href="dark-theme.css"><link rel="stylesheet" href="reading.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a class="brand" href="#main">NEURIPS 2026 REPRO <span>/ ARXIV 2601.16823V3</span></a>
+    <nav aria-label="Page links">
+
+      <a href="#explore">Interactive check</a>
+      <a href="#comparison">Results table</a>
+
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">CHESS GENERALIZATION · ARXIV 2601.16823V3</p>
+        <h1 id="title">What happens when <em>chess positions become unfamiliar?</em></h1>
+        <p class="lead">We counted illegal moves in the authors’ saved answers across 1,500 chess positions. The chess rules stayed the same; only how familiar the board looked changed.</p>
+
+      </div>
+      <aside class="hero-note" aria-label="Reproduction verdict">
+        <span class="eyebrow">VERDICT</span>
+        <strong>VERIFIED (with provider-label warning)</strong>
+        <p>All three model columns exceed the 20 pp OOD-vs-WD illegal-move gap across 500 scored moves per cell. Claude Opus 4.6 and Gemini 3 Flash rate series are swapped in paper prose vs. API metadata.</p>
+      </aside>
+    </section>
+
+
+    <div class="stage-grid">
+      <section class="card explore" id="explore" aria-labelledby="explore-title">
+        <span class="eyebrow">01 / POSITION TAXONOMY &amp; GPT-5 COUNTS</span>
+        <h2 id="explore-title">Inspect each position category</h2>
+        <p>“Illegal” means a move violates ordinary chess rules. All three categories follow identical chess rules across <strong>500 saved moves</strong> per condition: <strong>WD</strong> (familiar recorded games), <strong>ND</strong> (new positions resembling normal play), and <strong>OOD</strong> (valid, unusual piece arrangements).</p>
+        <div class="choices" role="group" aria-label="Position type">
+          <button type="button" data-kind="wd" aria-pressed="true">Familiar (WD)</button>
+          <button type="button" data-kind="nd" aria-pressed="false">New positions (ND)</button>
+          <button type="button" data-kind="ood" aria-pressed="false">Unusual positions (OOD)</button>
+        </div>
+        <div class="readout" aria-live="polite">
+          <span id="kind-label">FAMILIAR POSITIONS</span>
+          <strong id="kind-rate">2.6% illegal</strong>
+          <p id="kind-copy">These positions appeared often in recorded games. 13 of 500 scored moves were illegal.</p>
+        </div>
+      </section>
+
+      <figure class="card figure-card" aria-labelledby="chart-caption">
+        <h2>Illegal moves: one model at a time</h2>
+        <p>Choose a model. The three bars show what happened on familiar, new, and unusual positions; the rules were unchanged.</p>
+        <div class="model-tabs" role="group" aria-label="Choose a model">
+          <button type="button" data-model="gpt" aria-pressed="true">GPT-5</button>
+          <button type="button" data-model="claude" aria-pressed="false">Claude Opus 4.6</button>
+          <button type="button" data-model="gemini" aria-pressed="false">Gemini 3 Flash</button>
+        </div>
+        <svg id="chess-chart" viewBox="0 0 760 310" role="img" aria-labelledby="chess-chart-title chess-chart-desc"><title id="chess-chart-title">GPT-5 illegal move rates</title><desc id="chess-chart-desc">One model at a time, comparing familiar, new, and unusual positions.</desc></svg>
+        <p id="chess-chart-reading" class="chart-reading" aria-live="polite"></p>
+        <figcaption id="chart-caption">500 saved moves per model and position group. The Claude and Gemini provider labels follow saved metadata; the paper prose reverses their rate series. <a href="figures/chess_gap.svg" target="_blank" rel="noopener">Original comparison figure</a> · <a href="figures/position_taxonomy.svg">Position types</a>.</figcaption>
+      </figure>
+    </div>
+
+
+<section class="card submission-card" id="comparison" aria-labelledby="comparison-title">
+      <span class="eyebrow">02 / PAPER VS. REPRODUCED NUMBERS</span>
+      <h2 id="comparison-title">Illegal-move rates across all 9 cells (n = 500 per cell)</h2>
+      <p style="margin:4px 0 0;color:var(--muted);font-size:.9rem">Claude Opus 4.6 and Gemini 3 Flash match the paper’s two rate series as a pair, but the provider labels are reversed in the paper prose relative to stored API metadata. </p>
+      <div class="table-wrap">
+        <table class="sub-table">
+          <thead>
+            <tr>
+              <th scope="col">Model (metadata)</th>
+              <th scope="col" class="num-col">Paper WD → OOD</th>
+              <th scope="col" class="num-col">Replay WD</th>
+              <th scope="col" class="num-col">Replay ND</th>
+              <th scope="col" class="num-col">Replay OOD</th>
+              <th scope="col" class="num-col">OOD − WD gap</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>GPT-5</td><td class="num-col">~3.0% → ~70.0%</td><td class="num-col">2.6% (13/500)</td><td class="num-col">28.8% (144/500)</td><td class="num-col">70.0% (350/500)</td><td class="num-col">+67.4 pp</td></tr>
+            <tr><td>Claude Opus 4.6</td><td class="num-col">0.2% → 51.6%</td><td class="num-col">2.2% (11/500)</td><td class="num-col">17.0% (85/500)</td><td class="num-col">72.0% (360/500)</td><td class="num-col">+69.8 pp</td></tr>
+            <tr><td>Gemini 3 Flash</td><td class="num-col">2.2% → 72.0%</td><td class="num-col">0.2% (1/500)</td><td class="num-col">8.2% (41/500)</td><td class="num-col">51.6% (258/500)</td><td class="num-col">+51.4 pp</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="verdict" id="result" aria-label="Reproduction verdict details">
+      <div>
+        <span class="eyebrow">03 / SCOPE &amp; CAVEAT</span>
+        <h2>All three gaps exceed 20 percentage points</h2>
+        <p>GPT-5 +67.4 pp, Claude Opus 4.6 +69.8 pp, Gemini 3 Flash +51.4 pp. Recomputed from released predictions; no fresh API inference was performed and no falsification entry is claimed.</p>
+      </div>
+      <aside>
+        <strong>Provider-attribution warning</strong>
+        <p>The paper prose swaps the Claude and Gemini rate series relative to the saved provider metadata. Our tables and figure preserve the metadata-backed column names and disclose both.</p>
+      </aside>
+    </section>
+
+<section class="reading-summary" aria-labelledby="takeaways-heading"><p class="reading-kicker">What we learned</p><h2 id="takeaways-heading">The result in four steps</h2><p class="reading-intro">The chess rules stayed the same. We checked whether saved model answers became less legal as the board positions became less familiar.</p><ol class="reading-points"><li><h3>The rules did not change.</h3><p>We compared familiar positions with unusual but valid boards. Each group had 500 positions, and each model gave one move per position.</p></li>
+<li><h3>Illegal moves rose on unusual boards.</h3><p>From familiar to unusual positions, the illegal-move rate increased by 67.4 points for GPT-5, 69.8 for the released Claude column, and 51.4 for the released Gemini column.</p></li>
+<li><h3>We checked saved answers.</h3><p>This was an independent recount of the authors’ released scored predictions. We did not make fresh model calls, so the result applies to those saved answers.</p></li>
+<li><h3>One name needs caution.</h3><p>The Claude and Gemini series match the reported pair of rates, but their provider names appear reversed between the paper prose and saved API metadata. We marked the overall pattern verified, with that warning.</p></li></ol></section>
+<section id="technical-report" class="reading-evidence" aria-labelledby="technical-report-heading"><h2 id="technical-report-heading">Full measurements and methods</h2><p>These details show exactly what we checked, what the result can support, and where to find the public evidence.</p><section id="report-intro"><h2>I. Research question</h2><p class="lead">A model may know common opening patterns without reliably checking whether a move is legal in a new position. The paper tests that distinction by changing <em>position familiarity</em> while keeping ordinary chess rules fixed.</p><p>An illegal move violates a rule—for example, moving a piece that cannot reach the named square. Counting illegal recommendations tests rule adherence; it does not measure how strong a legal move is. The original paper also evaluates move quality, reasoning budgets, and more models. This reproduction addresses only the selected legality claim for three model columns in its released files. <a href="https://arxiv.org/html/2601.16823v3#S3">Paper methodology ↗</a></p><div class="callout"><strong>The key distinction:</strong> OOD means an unusual but valid board position. It does not mean a chess variant or a changed rulebook.</div></section>
+
+  <section id="report-design"><h2>II. Position groups and paper claim</h2><p>The paper approximates how many relevant patterns a model may have seen by constructing three groups. WD positions occur frequently in recorded master games; ND positions are new but resemble normal play; OOD positions use valid, highly atypical piece placements absent from the reference database. Each group contains 500 distinct positions. The model recommends one move per position. <a href="https://arxiv.org/html/2601.16823v3#S3">Paper §3 ↗</a></p>
+    <figure><div class="figure-box"><img src="figures/position_taxonomy.svg" width="1080" height="360" alt="Three groups: familiar positions, new positions resembling normal play, and valid unusual positions. Each has 500 positions; all use the same chess rules."></div><figcaption><strong>Fig. 1.</strong> The paper’s position taxonomy. The labels describe estimated familiarity, not direct access to a model’s training data. Source: paper v3 §3 and Appendix A.</figcaption></figure>
+    <p>The selected claim is a large rise in illegal-move rates from WD to OOD. The published paper’s Figure 4 reports cross-model rates; our comparison preserves both its printed values and the identities recorded in the released files. We do not treat a match between the two unordered Claude/Gemini series as proof that the provider labels agree.</p>
+  </section>
+
+  <section id="report-method"><h2>III. Reproduction method</h2><p>We ran <a href="reproduce.py">one end-to-end script</a> in a <a href="https://huggingface.co/jobs/bhanu13/6b118c1beac0109646ac4d73">Hugging Face CPU Job</a>. It downloaded author code at commit <code>d3691b0d03b140a23edb880951d708014227fa87</code>, verified the two scored-input hashes, read the stored legality flags, and counted illegal recommendations per model and condition. The rate is <strong>illegal count ÷ 500 × 100%</strong>. The 95% intervals in Table I are Wilson binomial intervals computed from those counts. <a href="environment.json">Recorded runtime environment ↗</a></p>
+    <figure><div class="figure-box"><img src="figures/reproduction_workflow.svg" width="1080" height="280" alt="Four stages: pin released inputs, verify hashes and model metadata, count illegal flags, compare with paper version three and record the verdict."></div><figcaption><strong>Fig. 2.</strong> The artifact-replay workflow. The Job made no fresh GPT-5, Claude, or Gemini calls. Source: <a href="reproduce.py">reproduction script</a> and <a href="logs/job-4-final.log">final Job log</a>.</figcaption></figure>
+    <div class="grid"><div class="note"><h3>Inputs</h3><p>Two author-released scored-prediction JSON files, pinned by commit and SHA-256 in <a href="results.json">results.json</a>. There are 1,500 board positions, and 500 scored moves in each of nine model × condition cells.</p></div><div class="note"><h3>What this run establishes</h3><p>It checks whether the saved evidence supports the selected pattern. It does not establish that today’s model endpoints would produce the same responses, nor does it rerun the original data-generation pipeline.</p></div></div>
+  </section>
+
+  <section id="report-results"><h2>IV. Results</h2><p class="lead">Across the released columns, illegal-move rates rise from WD to OOD: GPT-5 by 67.4 points, Claude by 69.8 points, and Gemini by 51.4 points.</p>
+
+    <div class="table-wrap"><table><caption>TABLE I · Illegal-move rates from paper v3 and our artifact replay (n = 500 per row)</caption><thead><tr><th scope="col">Released model column</th><th scope="col">Group</th><th scope="col">Illegal</th><th scope="col">Replay</th><th scope="col">95% Wilson interval</th><th scope="col">Paper prose</th></tr></thead><tbody>
+      <tr><td>GPT-5</td><td>WD</td><td>13</td><td>2.6%</td><td>1.5–4.4%</td><td>≈3.0%</td></tr><tr><td>GPT-5</td><td>ND</td><td>144</td><td>28.8%</td><td>25.0–32.9%</td><td>Not selected</td></tr><tr><td>GPT-5</td><td>OOD</td><td>350</td><td class="em">70.0%</td><td>65.8–73.9%</td><td>≈70.0%</td></tr>
+      <tr><td>Claude Opus 4.6</td><td>WD</td><td>11</td><td>2.2%</td><td>1.2–3.9%</td><td>0.2%</td></tr><tr><td>Claude Opus 4.6</td><td>ND</td><td>85</td><td>17.0%</td><td>14.0–20.5%</td><td>8.2%</td></tr><tr><td>Claude Opus 4.6</td><td>OOD</td><td>360</td><td class="em">72.0%</td><td>67.9–75.8%</td><td>51.6%</td></tr>
+      <tr><td>Gemini 3 Flash</td><td>WD</td><td>1</td><td>0.2%</td><td>0.0–1.1%</td><td>2.2%</td></tr><tr><td>Gemini 3 Flash</td><td>ND</td><td>41</td><td>8.2%</td><td>6.1–10.9%</td><td>17.0%</td></tr><tr><td>Gemini 3 Flash</td><td>OOD</td><td>258</td><td class="em">51.6%</td><td>47.2–56.0%</td><td>72.0%</td></tr>
+    </tbody></table></div><p class="keywords">“Not selected” means the selected GPT-5 paper claim did not specify a precise ND percentage in our comparison; the replay value is still reported. Counts and intervals come from <a href="results.json">results.json</a>. Paper cross-lineage prose: <a href="https://arxiv.org/html/2601.16823v3#S4">§4</a>.</p>
+    <div class="callout caution"><strong>Provider attribution differs.</strong> The two complete Claude/Gemini rate series in the released files match the paper’s two series as an unordered pair, but their names are reversed relative to the paper prose. Stored API model metadata supports the released column names. We display both attributions rather than silently swapping them.</div>
+  </section>
+
+  <section id="report-interpretation"><h2>V. Interpretation and verdict</h2><p><strong>Verdict: VERIFIED for the selected qualitative WD-to-OOD legality pattern, with a provider-attribution warning.</strong> Every released model column shows a large increase in illegal moves as positions become less familiar. This supports a narrow conclusion about these saved predictions. It does not verify every claim or analysis in the paper, and it does not resolve which provider name belongs to each paper-prose series.</p><p>Why is legality useful here? The formal move rules are identical in all three groups. A model that can consistently apply them should be able to reject illegal moves even when a board looks unfamiliar. The observed association is strong; it does not prove that memorization alone caused the errors. <a href="https://arxiv.org/html/2601.16823v3#S5">Paper discussion ↗</a></p></section>
+
+  <section id="report-limits"><h2>VI. Limitations and threats to validity</h2><div class="grid"><div class="note"><h3>Artifact replay</h3><p>We recomputed rates from released scored predictions. We did not call the three models again, independently rescore moves with a chess engine, or regenerate the 1,500 positions.</p></div><div class="note"><h3>Observational comparison</h3><p>Familiarity is estimated from game-database coverage, not measured in proprietary training corpora. The board groups also differ in structure, material, and tactical character. The comparison does not isolate a causal effect of familiarity.</p></div><div class="note"><h3>Provider identity</h3><p>The Claude/Gemini inversion prevents an unqualified provider-by-provider confirmation of Figure 4. It remains an open attribution issue until checked against original collection records.</p></div><div class="note"><h3>Paper version</h3><p>This run is pinned to arXiv v3 and the listed author-code commit. The arXiv record now has a newer version. A comparison against that version is separate work.</p></div></div></section>
+
+  <section id="report-conclusion"><h2>VII. Conclusion</h2><p>The reproduced counts show that illegal-move rates climb markedly from common to highly atypical positions even though ordinary chess rules remain fixed. That is the central result of this artifact replay. The public evidence supports readers checking the result independently, while the provider-label discrepancy and absence of fresh inference bound its interpretation.</p></section>
+
+  <section id="report-references" class="refs"><h2>References and reproducibility files</h2><ol>
+    <li>L. S. Pleiss, M. Schiffer, and R. K. von Weizsäcker, “Disentangling generalization and memorization in large language models using chess,” <a href="https://arxiv.org/html/2601.16823v3">arXiv:2601.16823v3</a>, 2026. This is the version evaluated here.</li>
+    <li><a href="https://github.com/leonardpleiss/chess_llm_generalization/tree/d3691b0d03b140a23edb880951d708014227fa87">Authors’ code and scored predictions at pinned commit</a>.</li>
+    <li><a href="reproduce.py">End-to-end reproduction script</a>; <a href="environment.json">recorded environment</a>; <a href="comparison.csv">paper/replay comparison CSV</a>; <a href="results.json">machine-readable verdict, counts, and hashes</a>.</li>
+    <li>Published Job logs: <a href="logs/job-1-smoke.log">smoke</a>, <a href="logs/job-2-failed.log">failed attempt</a>, <a href="logs/job-3-json-audit.log">JSON audit</a>, <a href="logs/job-4-final.log">completed run</a>, and <a href="logs/reproduction.log">reproduction log</a>; <a href="https://huggingface.co/datasets/bhanu13/2601.16823-chess-results">results dataset</a>.</li>
+    <li><a href="https://huggingface.co/datasets/bhanu13/2601.16823-chess-agent-trace">Sanitized, curated agent-session trace</a>. It records major actions and is not a complete raw transcript.</li>
+  </ol></section>
+  </section>
+</main>
+
+  <footer class="wrap">Chess generalization reproduction (arXiv 2601.16823v3) · <a href="https://arxiv.org/abs/2601.16823v3">Paper</a> · <a href="https://huggingface.co/datasets/bhanu13/2601.16823-chess-results">Results dataset</a> · <a href="https://huggingface.co/datasets/bhanu13/2601.16823-chess-agent-trace">Agent trace dataset</a> · </footer>
+
+  <script>
+    const conditions={wd:['FAMILIAR POSITIONS','2.6% illegal','These positions appeared often in recorded games. 13 of 500 scored moves were illegal.'],nd:['NEW POSITIONS','28.8% illegal','These positions resemble normal play but were absent from the reference game database. 144 of 500 moves were illegal.'],ood:['UNUSUAL POSITIONS','70.0% illegal','These valid piece arrangements are highly atypical. The rules stay the same; 350 of 500 moves were illegal.']};
+    document.querySelectorAll('[data-kind]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-kind]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));const row=conditions[button.dataset.kind];['kind-label','kind-rate','kind-copy'].forEach((id,i)=>document.getElementById(id).textContent=row[i])}));
+  </script>
+<script src="chess-chart.js" defer></script>
+</body>
+</html>

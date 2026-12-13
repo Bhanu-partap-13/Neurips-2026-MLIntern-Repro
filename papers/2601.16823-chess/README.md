@@ -18,3 +18,5 @@ The released Claude and Gemini series match the paper's two series as a set, but
 ## Live Hugging Face Space
 
 https://huggingface.co/spaces/bhanu13/2601.16823-chess-repro
+
+The [Space page source](space/index.html) includes the one-model-at-a-time chart and its figure assets.

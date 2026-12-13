@@ -17,3 +17,5 @@ The paper's tables also use a structural multi-hop aggregation, so values from d
 ## Live Hugging Face Space
 
 https://huggingface.co/spaces/bhanu13/2605.08647-agentcollab-repro
+
+The [Space page source](space/index.html) includes the one-diagram layout explorer and inline pilot evidence.

@@ -17,3 +17,5 @@ The experiment targets the selected Table 1 claim. Its absolute cosine metric pe
 ## Live Hugging Face Space
 
 https://huggingface.co/spaces/bhanu13/2605.05755-icrl-repro
+
+The [Space page source](space/index.html) includes the four-view Table 1 chart and its figure data. The live Space remains the published version.

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repro: Transformer In-Context RL Table 1 (arXiv 2605.05755)</title>
+<link rel="stylesheet" href="explainer.css">
+<style>
+  .section-card{margin:1rem 0}
+  .sub-table td,.sub-table th{white-space:normal;vertical-align:top}
+  .sub-table td.item-name{font-weight:800;white-space:nowrap;width:8.5rem}
+  .num{text-align:right;font-variant-numeric:tabular-nums}
+  .sub-table th.num{text-align:right}
+  @media(max-width:520px){.sub-table td.item-name{white-space:normal;width:auto}}
+</style>
+<link rel="stylesheet" href="dark-theme.css">
+<link rel="stylesheet" href="icrl-reading.css"></head>
+<body>
+<header class="compact-hero">
+  <div class="wrap">
+    <div class="kicker">arXiv 2605.05755 · Appendix K.2 · Table 1 Reproduction</div>
+    <h1>Why 1.000 does not mean exactly equal</h1>
+    <p class="hero-sub">We trained the model five times and checked the paper's Table 1 result. Every run came very close. This page shows what the rounded number means, where the small differences remain, and how to check the evidence.</p>
+    <div class="hero-actions">
+      <span class="badge">VERDICT: VERIFIED</span>
+      <a href="#findings">Read the four findings</a>
+      <a href="#technical-data">Tables and methods</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+
+  <section id="explorer" aria-labelledby="explorer-heading">
+    <div class="explorer-panel">
+        <h2 id="explorer-heading">Try changing the paper's ideal weights</h2>
+        <p class="section-intro">Choose an algorithm and a change size. Watch how a small change can leave the rounded similarity at 1.000 while the RL update moves away from the reference. This is an illustration using test problem 0; the measured training results appear below.</p>
+
+        <div class="controls-row">
+          <span class="controls-label">Algorithm</span>
+          <div class="controls" role="group" aria-label="Algorithm">
+            <button type="button" data-algo="sarsa" aria-pressed="true">SARSA</button>
+            <button type="button" data-algo="ac" aria-pressed="false">Actor-critic</button>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <label class="controls-label" for="epsilon-select">Amount of change ε</label>
+          <select id="epsilon-select" aria-label="Amount of change to the ideal weights">
+            <option value="0.0">0 — no change</option>
+            <option value="1e-06">0.000001</option>
+            <option value="0.0001">0.0001</option>
+            <option value="0.001">0.001</option>
+            <option value="0.01">0.01</option>
+            <option value="0.1">0.1</option>
+            <option value="0.3">0.3</option>
+            <option value="1.0">1.0 — large change</option>
+          </select>
+        </div>
+
+        <div class="stats-3">
+          <div class="stat-box">
+            <h3>Changed construction: step error</h3>
+            <div id="exp-err" class="stat">—</div>
+            <div class="stat-sub">Median relative step error</div>
+          </div>
+          <div class="stat-box">
+            <h3>Weight similarity |cos|</h3>
+            <div id="exp-cos" class="stat">—</div>
+            <div class="stat-sub">1 / √(1 + ε²)</div>
+          </div>
+          <div class="stat-box">
+            <h3>Trained model: step error</h3>
+            <div id="exp-learned" class="stat">—</div>
+            <div class="stat-sub">100-prompt median (seed 2)</div>
+          </div>
+        </div>
+
+        <div class="meter-wrap">
+          <div class="meter-head">
+            <span>Weight similarity |cos|</span>
+            <strong id="exp-printed">Table 1 prints: 1.000</strong>
+          </div>
+          <div class="meter-track" aria-hidden="true">
+            <div id="exp-meter" class="meter-fill"></div>
+          </div>
+        </div>
+
+        <p id="exp-note" class="status-pill" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="findings" class="paper-section" aria-labelledby="findings-heading">
+    <p class="section-label">The result in four steps</p>
+    <h2 id="findings-heading">What the five runs tell us</h2>
+    <ol class="findings-list">
+      <li><h3>The paper's rounded result held up.</h3><p>Table 1 prints <strong>1.000</strong> for four learned weight blocks after 5,000 training tasks. We trained five fresh runs. The lowest absolute similarity among the four blocks was <strong>0.9999924</strong>, so all of them round to the paper's value.</p></li>
+      <li><h3>A close match still leaves a small difference.</h3><p>A value of 0.999950 also prints as 1.000 to three decimals. In the interactive example above, a small change to the ideal weights leaves that printed value unchanged, while the resulting RL update moves farther away. The paper's rounded number describes a very close match, not identical weights or identical updates.</p></li>
+      <li><h3>A negative sign can describe the same update.</h3><p>Four of the ten algorithm-and-seed runs had a negative signed cosine. Changing the signs of both weight blocks together leaves the model's output unchanged. That is why we compare the <em>absolute</em> cosine when checking the paper's claim.</p></li>
+      <li><h3>The trained models also behaved like their teachers.</h3><p>On 100 test problems, the five-run mean return was <strong>0.4034</strong> for SARSA's transformer versus <strong>0.4025</strong> for its teacher, and <strong>0.3545</strong> versus <strong>0.3495</strong> for actor–critic. These extra tests support the interpretation, but the Table 1 weight comparison is the result we marked verified.</p></li>
+    </ol>
+  </section>
+
+  <section class="paper-section chart-section" aria-labelledby="convergence-heading">
+    <p class="section-label">Measured reproduction · five training seeds</p>
+    <h2 id="convergence-heading">See one weight block at a time</h2>
+    <p class="chart-intro">Each view compares a trained weight block with the paper's ideal construction. A lower gap means a closer match. Choose a block to see how the gap changed as training increased.</p>
+    <div class="chart-tabs" role="group" aria-label="Choose a trained weight block">
+      <button type="button" data-block="sarsa:P12" aria-pressed="true">SARSA · P₁₂</button>
+      <button type="button" data-block="sarsa:V21" aria-pressed="false">SARSA · V̄₂₁</button>
+      <button type="button" data-block="ac:P12" aria-pressed="false">Actor-critic · P₁₂</button>
+      <button type="button" data-block="ac:V21" aria-pressed="false">Actor-critic · V̄₂₁</button>
+    </div>
+    <div class="chart-frame"><svg id="block-chart" viewBox="0 0 760 420" role="img" aria-labelledby="block-chart-title block-chart-desc"><title id="block-chart-title">SARSA P12 weight gap by training budget</title><desc id="block-chart-desc">Select one of four weight blocks. The plot shows all five training seeds, the authors' saved seed, and the paper's rounded value.</desc></svg></div>
+    <div class="chart-key"><span><i class="key-line ours"></i>Our seed 2</span><span><i class="key-line other"></i>Our other four seeds</span><span><i class="key-diamond"></i>Authors' saved seed 2</span><span><i class="key-bar"></i>Paper's rounded value</span></div>
+    <p id="block-reading" class="chart-reading" aria-live="polite"></p>
+    <p class="chart-source">Source: <a href="figures/table1_summary.csv">measured figure data (CSV)</a> · <a href="figures/table1_summary.svg">original six-panel figure (SVG)</a>. The interactive ε example above is separate from these trained-run measurements.</p>
+  </section>
+
+  <section id="technical-data" class="paper-section technical-intro" aria-labelledby="technical-heading">
+    <p class="section-label">Measurements and methods</p>
+    <h2 id="technical-heading">Full numbers and how to check them</h2>
+    <p>The four findings above are the short explanation. The tables below keep the unrounded measurements, all five test returns, and links to the code, environment, logs, checkpoints, and agent trace on this same page.</p>
+  </section>
+  <section class="paper-section technical-section">
+    <h2>Table 1 — Effective-block cosines (unrounded) and scale factors</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Algo</th><th>Block</th><th>K</th><th>Table 1 (paper)</th><th>Authors' saved</th><th>Ours (seed 2)</th><th>|cos| mean (5)</th><th>|cos| min (5)</th><th>Signs (2,0,1,3,4)</th><th>Scale c (seed 2)</th></tr></thead>
+        <tbody>
+          <tr><td>SARSA</td><td>P₁₂</td><td>100</td><td>0.411</td><td>0.4108245</td><td>+0.4108245</td><td>0.4196260</td><td>0.3591913</td><td><code>+ + + + -</code></td><td>+0.1261</td></tr>
+          <tr><td>SARSA</td><td>P₁₂</td><td>500</td><td>0.980</td><td>0.9794855</td><td>+0.9794857</td><td>0.9789587</td><td>0.9770812</td><td><code>+ + + + -</code></td><td>+0.5263</td></tr>
+          <tr><td>SARSA</td><td>P₁₂</td><td>1000</td><td>0.997</td><td>0.9966367</td><td>+0.9967059</td><td>0.9964984</td><td>0.9961539</td><td><code>+ + + + -</code></td><td>+0.6252</td></tr>
+          <tr><td>SARSA</td><td>P₁₂</td><td>5000</td><td>1.000</td><td>0.9999996</td><td>+0.9999992</td><td>0.9999990</td><td>0.9999987</td><td><code>+ + + + -</code></td><td>+0.6676</td></tr>
+          <tr><td>SARSA</td><td>V̄₂₁</td><td>100</td><td>0.856</td><td>0.8561938</td><td>+0.8561938</td><td>0.8455381</td><td>0.8374762</td><td><code>+ + + + -</code></td><td>+1.1659</td></tr>
+          <tr><td>SARSA</td><td>V̄₂₁</td><td>500</td><td>0.964</td><td>0.9636632</td><td>+0.9636633</td><td>0.9706264</td><td>0.9636633</td><td><code>+ + + + -</code></td><td>+1.5987</td></tr>
+          <tr><td>SARSA</td><td>V̄₂₁</td><td>1000</td><td>0.993</td><td>0.9928159</td><td>+0.9928880</td><td>0.9915292</td><td>0.9883496</td><td><code>+ + + + -</code></td><td>+1.5444</td></tr>
+          <tr><td>SARSA</td><td>V̄₂₁</td><td>5000</td><td>1.000</td><td>0.9999986</td><td>+0.9999980</td><td>0.9999965</td><td>0.9999924</td><td><code>+ + + + -</code></td><td>+1.4978</td></tr>
+          <tr><td>Actor-critic</td><td>P₁₂</td><td>100</td><td>0.571</td><td>0.5707516</td><td>+0.5707516</td><td>0.5727319</td><td>0.5444435</td><td><code>+ - + - -</code></td><td>+0.4553</td></tr>
+          <tr><td>Actor-critic</td><td>P₁₂</td><td>500</td><td>0.973</td><td>0.9728212</td><td>+0.9728211</td><td>0.9734597</td><td>0.9722168</td><td><code>+ - + - -</code></td><td>+1.1043</td></tr>
+          <tr><td>Actor-critic</td><td>P₁₂</td><td>1000</td><td>0.993</td><td>0.9927235</td><td>+0.9927233</td><td>0.9928234</td><td>0.9926070</td><td><code>+ - + - -</code></td><td>+1.2534</td></tr>
+          <tr><td>Actor-critic</td><td>P₁₂</td><td>5000</td><td>1.000</td><td>0.9999993</td><td>+0.9999979</td><td>0.9999980</td><td>0.9999979</td><td><code>+ - + - -</code></td><td>+1.3196</td></tr>
+          <tr><td>Actor-critic</td><td>V̄₂₁</td><td>100</td><td>0.934</td><td>0.9339738</td><td>+0.9339737</td><td>0.9411702</td><td>0.9339737</td><td><code>+ - + - -</code></td><td>+0.7447</td></tr>
+          <tr><td>Actor-critic</td><td>V̄₂₁</td><td>500</td><td>0.988</td><td>0.9883735</td><td>+0.9883736</td><td>0.9874156</td><td>0.9837617</td><td><code>+ - + - -</code></td><td>+0.8465</td></tr>
+          <tr><td>Actor-critic</td><td>V̄₂₁</td><td>1000</td><td>0.995</td><td>0.9949371</td><td>+0.9949370</td><td>0.9956549</td><td>0.9946427</td><td><code>+ - + - -</code></td><td>+0.7896</td></tr>
+          <tr><td>Actor-critic</td><td>V̄₂₁</td><td>5000</td><td>1.000</td><td>0.9999989</td><td>+0.9999986</td><td>0.9999988</td><td>0.9999986</td><td><code>+ - + - -</code></td><td>+0.7578</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="paper-section technical-section">
+    <h2>Table 2 — Closed-loop held-out returns at K = 5,000 (100 test MDPs)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Algo</th><th>Seed</th><th>Transformer</th><th>Teacher</th><th>Oracle</th><th>Random</th></tr></thead>
+        <tbody>
+          <tr><td>SARSA</td><td>2 (paper seed)</td><td>0.4042</td><td>0.4029</td><td>0.5117</td><td>-0.0457</td></tr>
+          <tr><td>SARSA</td><td>0</td><td>0.4013</td><td>0.3947</td><td>0.5117</td><td>-0.0457</td></tr>
+          <tr><td>SARSA</td><td>1</td><td>0.4025</td><td>0.4121</td><td>0.5117</td><td>-0.0457</td></tr>
+          <tr><td>SARSA</td><td>3</td><td>0.4251</td><td>0.4302</td><td>0.5117</td><td>-0.0457</td></tr>
+          <tr><td>SARSA</td><td>4</td><td>0.3837</td><td>0.3724</td><td>0.5117</td><td>-0.0457</td></tr>
+          <tr><td>Actor-critic</td><td>2 (paper seed)</td><td>0.3511</td><td>0.3467</td><td>0.4992</td><td>-0.0331</td></tr>
+          <tr><td>Actor-critic</td><td>0</td><td>0.3648</td><td>0.3463</td><td>0.4992</td><td>-0.0331</td></tr>
+          <tr><td>Actor-critic</td><td>1</td><td>0.3594</td><td>0.3406</td><td>0.4992</td><td>-0.0331</td></tr>
+          <tr><td>Actor-critic</td><td>3</td><td>0.3317</td><td>0.3636</td><td>0.4992</td><td>-0.0331</td></tr>
+          <tr><td>Actor-critic</td><td>4</td><td>0.3653</td><td>0.3505</td><td>0.4992</td><td>-0.0331</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="paper-section technical-section">
+    <h2>How to reproduce and inspect the evidence</h2>
+    <ul>
+      <li><strong>End-to-end script:</strong> <a href="run_repro.py">run_repro.py</a> (PEP 723 standalone, SHA-256 verified against <a href="https://github.com/harris-liang/Transformer-in-context-RL/tree/e9ad857a9603f89f69fa47a40bae45d4cc4757db">pinned author code e9ad857a9</a>)</li>
+      <li><strong>Verification script:</strong> <a href="check_rerun.py">check_rerun.py</a> (recomputes Table 1 checks from saved JSON/CSV and prints <code>PASS</code>)</li>
+      <li><strong>Exact environment:</strong> <a href="results/environment.json">environment.json</a> · <a href="requirements.txt">requirements.txt</a> (Python 3.12.12, PyTorch 2.8.0+cpu, NumPy 2.0.2)</li>
+      <li><strong>HF Jobs logs (all runs, success &amp; failure):</strong>
+        <a href="joblogs/6b18e81f126924c4c85243c8.log">Full Table 1 Job 6b18e81f (COMPLETED)</a> ·
+        <a href="joblogs/6b18e7e7126924c4c8524351.log">Smoke v2 Job 6b18e7e7 (COMPLETED)</a> ·
+        <a href="joblogs/6b18e7ab126924c4c85242e3.log">Smoke v1 Job 6b18e7ab (ERROR: caught SHA-256 mismatch typo)</a>
+      </li>
+      <li><strong>All checkpoints &amp; Open Artifact workflow source:</strong> <a href="https://huggingface.co/datasets/bhanu13/2605.05755-icrl-results/tree/e26a3636054294ba41557898ac050d870ede33ad">bhanu13/2605.05755-icrl-results</a> · <a href="https://huggingface.co/datasets/bhanu13/2605.05755-icrl-results/tree/e26a3636054294ba41557898ac050d870ede33ad/workflow_app">workflow_app/</a> · <a href="results/workflow_summary.json">workflow_summary.json</a> (published as an open artifact, not a live <code>gr.Workflow</code> Space)</li>
+      <li><strong>Genuine Lor research-agent session trace (sanitized):</strong> <a href="https://huggingface.co/datasets/bhanu13/2605.05755-icrl-results/blob/main/agent_trace/lor_session_2605_05755.jsonl">agent_trace/lor_session_2605_05755.jsonl</a></li>
+    </ul>
+  </section>
+  </main>
+
+<footer>
+  <div class="wrap">
+    Independent reproduction of arXiv:2605.05755 · <a href="https://arxiv.org/abs/2605.05755">Paper</a> · <a href="https://huggingface.co/datasets/bhanu13/2605.05755-icrl-results">Dataset</a> · <a href="https://huggingface.co/datasets/bhanu13/2605.05755-icrl-results/tree/e26a3636054294ba41557898ac050d870ede33ad/workflow_app">Workflow Open Artifact</a>
+  </div>
+</footer>
+<script src="explainer.js" defer></script>
+<script src="block-chart.js" defer></script>
+</body>
+</html>

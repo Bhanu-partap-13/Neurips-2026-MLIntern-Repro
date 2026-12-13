@@ -25,3 +25,5 @@ The seed-0 replay checks reproducibility of the released result; seed 1 is the i
 ## Live Hugging Face Space
 
 https://huggingface.co/spaces/bhanu13/2508.18741-soft-brm-repro
+
+The [Space page source](space/index.html) presents the interactive slope chart, result tables, and caveats on one page.

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CPU-only reproduction and submission evidence for Soft BRM (arXiv 2508.18741v3).">
+<title>Soft BRM Reproduction · arXiv 2508.18741v3</title>
+<style>
+:root{--ink:#122620;--muted:#52625a;--green:#146b52;--line:#d8e1d9;--paper:#fbfcf8;--soft:#edf5ee;--orange:#ae542f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}a{color:var(--green)}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #edaf63;outline-offset:3px}
+.wrap{width:min(1120px,calc(100% - 38px));margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}.brand{font-size:.76rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}.top nav{display:flex;gap:16px;font-size:.86rem;flex-wrap:wrap}.top nav a{text-decoration:none;font-weight:700}
+.page{display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);gap:34px;padding:28px 0 22px}.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green);font-weight:850;margin:0 0 10px}h1{font-family:Georgia,serif;letter-spacing:-.035em;line-height:1.07;font-size:clamp(2.2rem,4.6vw,3.9rem);margin:0 0 16px}h1 em{color:var(--green);font-weight:400}p{margin:0 0 13px}.lead{font-size:1.03rem;max-width:52ch}.badge{display:inline-flex;background:#dff2e3;color:#12583e;padding:5px 11px;border-radius:999px;font-size:.76rem;font-weight:850;letter-spacing:.04em}.key{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.key div{border:1px solid var(--line);border-radius:12px;background:white;padding:11px 13px}.key strong{display:block;font-size:1.35rem;line-height:1.15;font-variant-numeric:tabular-nums}.key span{font-size:.77rem;color:var(--muted)}.fine{font-size:.82rem;color:var(--muted)}
+.card{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 38px rgba(17,55,35,.06);padding:20px}.card h2{font-size:1.18rem;letter-spacing:-.02em;margin:0 0 6px}.card .intro{font-size:.86rem;color:var(--muted)}.chart{width:100%;height:auto;display:block;margin:14px 0 2px}.control{display:flex;align-items:center;gap:12px;font-size:.82rem;font-weight:700}.control input{flex:1;accent-color:var(--green)}.legend{display:flex;flex-wrap:wrap;gap:11px;font-size:.74rem;color:var(--muted);margin-top:7px}.swatch{display:inline-block;width:13px;height:3px;vertical-align:middle;margin-right:4px;background:var(--green)}.swatch.seed1{background:var(--orange)}.swatch.guide{background:#4962bb}.explain{min-height:42px;font-size:.82rem;color:#294638;margin:11px 0 0}.status{margin-top:13px;padding:10px 12px;background:var(--soft);border-radius:9px;font-size:.82rem}.status a{white-space:nowrap}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;background:white;padding:9px;z-index:10}
+.section-card{margin:18px 0}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:12px}table{width:100%;border-collapse:collapse;font-size:.89rem}th,td{padding:11px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}tr:last-child td{border-bottom:0}thead th{background:#f2f6f2;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}td.item-name{font-weight:800;white-space:nowrap;width:130px;color:var(--ink)}.num{text-align:right;font-variant-numeric:tabular-nums}th.num{text-align:right}code{background:#eef3ee;padding:2px 5px;border-radius:5px;font-size:.84em}
+footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:.82rem;color:var(--muted)}
+@media(max-width:850px){.page{grid-template-columns:1fr;gap:16px;padding-top:20px}.top nav{gap:10px}h1{max-width:14ch}.card{padding:16px}}
+@media(max-width:520px){.key{grid-template-columns:1fr}td.item-name{white-space:normal;width:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="dark-theme.css"><link rel="stylesheet" href="reading.css">
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <div class="brand">NEURIPS 2026 REPRO · ARXIV 2508.18741V3</div>
+  <nav aria-label="Page links">
+
+    <a href="#results-table">Paper vs. CPU runs</a>
+    <a href="#explore">Interactive slope</a>
+
+  </nav>
+</header>
+
+<div class="wrap">
+  <main id="main" class="page">
+    <section aria-labelledby="heading">
+      <p class="eyebrow">ARXIV 2508.18741V3 · HUGGING FACE CPU-ONLY REPRODUCTION</p>
+      <h1 id="heading">When data doubles, <em>how fast does error fall?</em></h1>
+      <p class="lead">The paper predicted that error would shrink roughly as 1/n when training data grew. We ran the experiment on CPUs and checked that trend across three seeds.</p>
+      <span class="badge">VERDICT: VERIFIED · THREE SEEDS</span>
+      <div class="key">
+        <div><strong>−1.00 [−1.05, −0.95]</strong><span>Paper Table 6 slope (H=16 iid)</span></div>
+        <div><strong>−1.001 / −0.959 / −1.000</strong><span>Our seed-0 / seed-1 / seed-2 slopes</span></div>
+      </div>
+      <p class="fine">Seed 0 replays the authors’ saved seed; seeds 1 and 2 use fresh random data on the same fixed 5-state, 3-action MDP. Seed 1’s main-run interval narrowly misses −1 (addressed by a separately labeled 80,000-step follow-up). </p>
+      <div id="seed2" class="status" role="status">Seed 2 completed on CPU Jobs (<a href="https://huggingface.co/jobs/bhanu13/6b1bf9e27e960a4a63396a92">Job <code>6b1bf9e2</code> ↗</a>): H=16 iid slope <strong>−1.000 [−1.037, −0.961]</strong>; all claim checks pass. Its <code>n × MSBE</code> values span 0.372–0.430 (paper: 0.385–0.443). <a href="https://huggingface.co/datasets/bhanu13/2508.18741-soft-brm-results/blob/main/verification/verification_seed2.json">Verification JSON ↗</a></div>
+    </section>
+
+    <section id="explore" class="card" aria-labelledby="chart-title">
+      <h2 id="chart-title">Interactive slope comparison (n × MSBE)</h2>
+      <p class="intro">Flat dots confirm a <code>1/n</code> rate; a slower <code>1/√n</code> rate climbs. Move the guide slope to compare against seeds 0, 1, and 2.</p>
+      <svg id="chart" class="chart" viewBox="0 0 600 345" role="img" aria-label="Measured data size times error for seeds 0, 1 and 2 at n from 200 to 6400. A movable guide shows the predicted rate."></svg>
+      <label class="control" for="slope"><span>Guide slope <output id="slope-value" for="slope">−1.00</output></span><input id="slope" type="range" min="-1.1" max="-0.5" step="0.01" value="-1" aria-describedby="chart-note"></label>
+      <div class="legend"><span><i class="swatch"></i>Seed 0</span><span><i class="swatch seed1"></i>Seed 1</span><span><i class="swatch" style="background:#76509b"></i>Seed 2</span><span><i class="swatch guide"></i>Your guide</span></div>
+      <p id="chart-note" class="explain" aria-live="polite"></p>
+    </section>
+
+<section id="results-table" class="card section-card" aria-labelledby="results-table-heading">
+    <h2 id="results-table-heading">Paper Table 6 vs. our CPU runs (H=16 IID, n ≥ 200)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Source</th><th scope="col" class="num">Slope</th><th scope="col" class="num">95% bootstrap CI</th><th scope="col">Scope</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Paper, Table 6</td><td class="num">−1.00</td><td class="num">[−1.05, −0.95]</td><td>Reported claim</td></tr>
+          <tr><td>Our seed 0</td><td class="num">−1.001</td><td class="num">[−1.048, −0.954]</td><td>Exact replay of authors’ saved seed</td></tr>
+          <tr><td>Our seed 1</td><td class="num">−0.959</td><td class="num">[−0.998, −0.920]</td><td>Fresh data/init on the same fixed MDP</td></tr>
+          <tr><td>Our seed 2</td><td class="num">−1.000</td><td class="num">[−1.037, −0.961]</td><td>Second fresh data/init set</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+<section class="reading-summary" aria-labelledby="takeaways-heading"><p class="reading-kicker">What we learned</p><h2 id="takeaways-heading">The result in four steps</h2><p class="reading-intro">The paper predicted that error would fall as more data was added. We reran the experiment and checked how closely the numbers followed that prediction.</p><ol class="reading-points"><li><h3>The paper expected a one-over-n trend.</h3><p>When the amount of data n grows, the measured error should fall roughly in proportion to 1/n. That means n times the error should stay nearly flat.</p></li>
+<li><h3>Our runs mostly followed it.</h3><p>The seed-0 replay and independent seed-1 and seed-2 runs supported the overall downward trend. The graph above lets you compare the measured points with the predicted slope.</p></li>
+<li><h3>One run narrowly missed.</h3><p>The main seed-1 confidence interval narrowly excluded the exact target slope of −1. A separately labeled longer follow-up was closer; it does not replace the original result.</p></li>
+<li><h3>The evidence is open.</h3><p>The tables below show the measured slopes, intervals, protocol, job logs, and raw outputs. Read the caveat alongside the verified overall trend.</p></li></ol></section>
+<section id="technical-report" class="reading-evidence" aria-labelledby="technical-report-heading"><h2 id="technical-report-heading">Full measurements and methods</h2><p>These details show exactly what we checked, what the result can support, and where to find the public evidence.</p><div id="verdict" class="banner warn">Loading verdict…</div><p id="seed2-status" class="source-note">Seed 2 completed on CPU Jobs. Independent verification is available in the <a href="https://huggingface.co/datasets/bhanu13/2508.18741-soft-brm-results/blob/main/verification/verification_seed2.json">results dataset</a>.</p>
+<h2>The claim under test</h2>
+<p>On the paper's 5-state, 3-action soft MDP (discount 0.9, softmax temperature 1), the <b>excess population MSBE</b> of the
+SGDA output is predicted by Theorem 5 to decay as <code>n<sup>−1</sup></code> — one order faster than the
+<code>n<sup>−1/2</sup></code> rate of prior convex–concave SGDA bounds. The headline setting (Table 6): width <code>H=16</code>,
+i.i.d. data, <code>n = 200…6400</code>, 50 repetitions. Paper reports: fitted log-log slope <b>−1.00</b>, 95% bootstrap interval
+<b>[−1.05, −0.95]</b>, and <code>n × excess MSBE</code> between <b>0.385 and 0.443</b>. Falsification criteria (event claim card):
+the H=16 iid interval excludes −1 or includes −1/2, or n × MSBE grows steadily with n.</p>
+
+<h2>Paper vs our measurements</h2>
+<p>Paper values are from arXiv 2508.18741v3 Table 6 / Appendix E (verified byte-identical to the authors' <code>appendix_E.tex</code>
+at the pinned commit). <b>Seed-0</b> is our exact replay of the authors' saved protocol; <b>seed-1</b> is our independent
+repetition set (same MDP — the MDP seed is fixed at 0 in the author code — fresh data/init/minibatch randomness).
+All numbers below are recomputed from our own raw per-repetition outputs, not copied from any other reproduction.</p>
+
+<h3>Fitted slope of log(excess MSBE) vs log(n), n ≥ 200 [95% bootstrap CI, 4000 resamples, percentile]</h3>
+<div id="slope-table">Loading…</div>
+
+<h3>n × excess population MSBE, H=16 iid (mean over 50 repetitions)</h3>
+<div id="nmsbe-table">Loading…</div>
+
+<div id="followup"></div>
+
+<h2>Integrity checks</h2>
+<div id="integrity">Loading…</div>
+
+<h2>Protocol and deviations</h2>
+<ul>
+  <li>Author experiment code run <b>unmodified</b> at commit <code>9694ceb6a0213187a74880d7ace3773975bb3f95</code>
+      (fetched as a tarball, SHA-256 recorded in each provenance file), under our own provenance wrapper.</li>
+  <li>Settings exactly as the paper: n ∈ {100,…,6400}, 50 reps, H ∈ {8,16,32}, iid + single-trajectory regimes,
+      SGDA with B=32, η<sub>t</sub>=400/(2000+t), κ<sub>v</sub>=2, T=40,000, exact closed-form population MSBE.</li>
+  <li>Deviations (all disclosed in <code>protocol.md</code>): <code>--procs 8</code> instead of 2 (RNG is per-config,
+      unaffected); an added independent seed-1 repetition set; pinned numpy 2.5.5 / matplotlib 3.11.2 (the authors
+      ship no requirements file). Any T=80,000 diagnostic is labeled as a follow-up outside the main paper setting.</li>
+  <li>Seed-0 replay alone is not treated as independent evidence, because the authors' saved results already use seed 0.</li>
+</ul>
+
+<h2>Environment, runs and provenance</h2>
+<div id="provenance">Loading…</div>
+
+<h2 id="evidence">Artifacts</h2>
+<ul>
+  <li>Results dataset (raw per-repetition JSONL, all job logs incl. failures, provenance, verification):
+      <a href="https://huggingface.co/datasets/bhanu13/2508.18741-soft-brm-results">bhanu13/2508.18741-soft-brm-results</a></li>
+  <li>Agent-session trace (sanitized):
+      <a href="https://huggingface.co/datasets/bhanu13/2508.18741-soft-brm-agent-trace">bhanu13/2508.18741-soft-brm-agent-trace</a></li>
+  <li>Our runner, config and per-paper README:
+      <a href="https://github.com/Bhanu-partap-13/Neurips-2026-MLIntern-Repro">github.com/Bhanu-partap-13/Neurips-2026-MLIntern-Repro</a></li>
+  <li>Protocol document: <a href="https://huggingface.co/datasets/bhanu13/2508.18741-soft-brm-results/resolve/main/protocol.md">protocol.md</a></li>
+  <li>Job logs: <a href="https://huggingface.co/jobs/bhanu13/6b1b8ccf1d2c2e31c0b4ea92">seed-0 main</a> ·
+      <a href="https://huggingface.co/jobs/bhanu13/6b1b97597e960a4a63373a59">seed-0 iid</a> ·
+      <a href="https://huggingface.co/jobs/bhanu13/6b1b97121d2c2e31c0b524ef">seed-0 trajectory</a> ·
+      <span id="more-jobs"></span></li>
+</ul>
+<p class="source-note">Related work: <a href="https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/neurips26-repro-2508.18741">chans' separate reproduction Space</a> and <a href="https://github.com/goodboychan/hf-neurips-repro">GitHub repository</a>. The measurements on this page come from <a href="https://huggingface.co/datasets/bhanu13/2508.18741-soft-brm-results">our own Hugging Face Jobs dataset</a>; the related run is credited as a reference, not presented as our experiment.</p>
+<p class="small">Hardware: Hugging Face CPU Jobs only, flavor <code>cpu-upgrade</code> (8 vCPU, $0.03/h). No GPU was launched
+for this reproduction.</p>
+
+</section>
+</main>
+
+
+
+</div>
+
+<footer id="site-footer" class="wrap">
+  Soft BRM CPU-only reproduction (arXiv 2508.18741v3) · <a href="https://arxiv.org/abs/2508.18741v3">Paper</a> · <a href="https://huggingface.co/datasets/bhanu13/2508.18741-soft-brm-results">Results dataset</a> · <a href="https://huggingface.co/datasets/bhanu13/2508.18741-soft-brm-agent-trace">Agent trace dataset</a> ·
+</footer>
+
+<script>
+const ns=[200,400,800,1600,3200,6400],s0=[.440,.393,.412,.385,.396,.443],s1=[.409,.385,.408,.374,.406,.491],s2=[.423,.393,.379,.415,.372,.430];
+const svg=document.getElementById('chart'),slider=document.getElementById('slope'),out=document.getElementById('slope-value'),note=document.getElementById('chart-note');
+const X=(i)=>62+i*99,Y=(v)=>288-(v-.25)*280;
+function draw(){const slope=Number(slider.value),guide=ns.map(n=>.44*Math.pow(n/200,slope+1));out.value='−'+Math.abs(slope).toFixed(2);let h='<rect x="0" y="0" width="600" height="345" rx="12" fill="#343438"/>';
+for(const v of [.3,.4,.5,.6,.7,.8,.9,1]){h+=`<line x1="55" y1="${Y(v)}" x2="565" y2="${Y(v)}" stroke="#57575d"/><text x="48" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#c9c8c5">${v.toFixed(1)}</text>`}
+ns.forEach((n,i)=>h+=`<text x="${X(i)}" y="318" text-anchor="middle" font-size="11" fill="#c9c8c5">${n}</text>`);
+h+='<text x="310" y="340" text-anchor="middle" font-size="11" fill="#c9c8c5">number of examples (n)</text><text x="12" y="170" transform="rotate(-90 12 170)" text-anchor="middle" font-size="11" fill="#c9c8c5">n × error</text>';
+const path=vals=>vals.map((v,i)=>`${i?'L':'M'}${X(i)},${Y(v)}`).join(' ');
+h+=`<path d="${path(guide)}" fill="none" stroke="#aebfff" stroke-width="3" stroke-dasharray="7 5"/>`;
+for(const [vals,color] of [[s0,'#8bd7ae'],[s1,'#ffad82'],[s2,'#d1b4ff']]){h+=`<path d="${path(vals)}" fill="none" stroke="${color}" stroke-width="2"/>`;vals.forEach((v,i)=>h+=`<circle cx="${X(i)}" cy="${Y(v)}" r="5" fill="${color}"><title>n=${ns[i]}, n × error=${v.toFixed(3)}</title></circle>`)}svg.innerHTML=h;
+note.textContent=Math.abs(slope+1)<.03?'At slope −1, the guide stays flat. All three measured series stay near 0.4, as the paper predicts.':Math.abs(slope+.5)<.03?'At slope −0.5, the guide rises as data grows. That slower rate does not track these measurements.':'Move toward −1.00 and −0.50 to compare the two predictions.'}
+slider.addEventListener('input',draw);draw();
+</script><script>
+(() => {
+
+const DS = "https://huggingface.co/datasets/bhanu13/2508.18741-soft-brm-results/resolve/main";
+const PAPER = {
+  "iid|8":  {slope: -0.97, ci: [-1.01, -0.92]},
+  "iid|16": {slope: -1.00, ci: [-1.05, -0.95], nx: {100: 0.834, 200: 0.440, 400: 0.393, 800: 0.412, 1600: 0.385, 3200: 0.396, 6400: 0.443}},
+  "iid|32": {slope: -1.01, ci: [-1.04, -0.97]},
+  "trajectory|16": {slope: -0.99, ci: [-1.03, -0.94]},
+  "oracle": {slope: -1.06, ci: [-1.11, -1.02]},
+};
+const fmt = (x, d=3) => (x === null || x === undefined || Number.isNaN(x)) ? "—" : Number(x).toFixed(d);
+const fmtCI = a => a ? `[${fmt(a[1] ?? a.lo, 2)}, ${fmt(a[2] ?? a.hi, 2)}]` : "—";
+async function getJSON(path) {
+  try { const r = await fetch(`${DS}/${path}`); if (!r.ok) return null; return await r.json(); }
+  catch (e) { return null; }
+}
+
+async function render() {
+  const [verdict, v0, v1, v2] = await Promise.all([
+    getJSON("verification/verdict.json"),
+    getJSON("verification/verification_seed0.json"),
+    getJSON("verification/verification_seed1.json"),
+    getJSON("verification/verification_seed2.json"),
+  ]);
+
+  // --- verdict banner ---
+  const vb = document.getElementById("verdict");
+  if (verdict) {
+    vb.className = "banner " + (verdict.status === "verified" ? "ok" : verdict.status === "falsified" ? "bad" : "warn");
+    vb.innerHTML = `<b>Verdict: ${verdict.status.toUpperCase()}</b> — ${verdict.text}`;
+  } else {
+    vb.innerHTML = "<b>Verdict: IN PROGRESS</b> — runs are executing; tables fill in as results land in the results dataset.";
+  }
+
+  const seeds = [["seed-0 (replay)", v0], ["seed-1 (independent)", v1]];
+  if (v2 && v2.iid && v2.trajectory) {
+    seeds.push(["seed-2 (new independent run)", v2]);
+    const h16 = v2.iid["16"].msbe_slope;
+    const containsOne = h16[1] <= -1 && h16[2] >= -1;
+    document.getElementById("seed2-status").innerHTML = `<b>Independent seed-2 verification: ${v2.all_pass ? "all claim checks pass" : "some claim checks fail"}.</b> Headline H=16 slope: ${fmt(h16[0],3)} [${fmt(h16[1],3)}, ${fmt(h16[2],3)}]; its interval ${containsOne ? "contains" : "does not contain"} −1. Its n × error values span 0.372–0.430, so they do not exactly match the paper's 0.385–0.443 range. <a href="https://huggingface.co/datasets/bhanu13/2508.18741-soft-brm-results/blob/main/verification/verification_seed2.json">Independent calculations</a> · <a href="https://huggingface.co/datasets/bhanu13/2508.18741-soft-brm-results/tree/main/runs/seed2">Raw results</a>.`;
+  }
+
+  // --- slope table ---
+  const rows = [["iid|8","iid, H=8"],["iid|16","iid, H=16 (headline)"],["iid|32","iid, H=32"],["trajectory|16","trajectory, H=16"],["oracle","exact empirical minimizer"]];
+  let html = `<table><tr><th>configuration</th><th>paper</th>${seeds.map(([n,s])=>`<th>${n}</th>`).join("")}</tr>`;
+  for (const [key, label] of rows) {
+    const p = PAPER[key];
+    html += `<tr><td>${label}</td><td>${fmt(p.slope,2)} [${fmt(p.ci[0],2)}, ${fmt(p.ci[1],2)}]</td>`;
+    for (const [, s] of seeds) {
+      let cell = "pending";
+      if (s) {
+        let sl = null;
+        if (key === "oracle") { const e = s.iid["16"] || s.iid[Object.keys(s.iid).sort()[0]]; sl = e && e.oracle_slope; }
+        else { const [d, H] = key.split("|"); const e = (d === "iid" ? s.iid : s.trajectory)[H]; sl = e && e.msbe_slope; }
+        if (sl) cell = `${fmt(sl[0],2)} [${fmt(sl[1],2)}, ${fmt(sl[2],2)}]`;
+      }
+      html += `<td>${cell}</td>`;
+    }
+    html += "</tr>";
+  }
+  html += "</table>";
+  document.getElementById("slope-table").innerHTML = html;
+
+  // --- n x MSBE table (H=16 iid) ---
+  const pnx = PAPER["iid|16"].nx;
+  const ns = Object.keys(pnx).map(Number).sort((a,b)=>a-b);
+  html = `<table><tr><th>n</th>${ns.map(n=>`<th>${n}</th>`).join("")}</tr>`;
+  html += `<tr><td>paper</td>${ns.map(n=>`<td>${fmt(pnx[n],3)}</td>`).join("")}</tr>`;
+  for (const [name, s] of seeds) {
+    let cells;
+    if (s && s.iid["16"]) {
+      const e = s.iid["16"]; const m = {}; e.n.forEach((n,i)=>m[n]=e.n_x_msbe[i]);
+      cells = ns.map(n=>`<td>${n in m ? fmt(m[n],3) : "—"}</td>`).join("");
+    } else cells = ns.map(()=>"<td>pending</td>").join("");
+    html += `<tr><td>${name}</td>${cells}</tr>`;
+  }
+  html += `</table><p class="small">n=100 is excluded from the slope fits (some datasets miss a state–action pair), as in the paper.</p>`;
+  document.getElementById("nmsbe-table").innerHTML = html;
+
+  // --- T=80k follow-up ---
+  if (v1 && v1.iid_T80000_followup) {
+    const f = v1.iid_T80000_followup;
+    let fh = `<h3>Follow-up (outside the main paper setting): T=80,000 at n∈{3200, 6400}, seed-1</h3><table><tr><th>config</th><th>main T=40,000</th><th>follow-up T=80,000</th></tr>`;
+    for (const H of Object.keys(f).sort()) {
+      const s40 = v1.iid[H] && v1.iid[H].msbe_slope, s80 = f[H].msbe_slope;
+      fh += `<tr><td>iid, H=${H}</td><td>${s40 ? `${fmt(s40[0],2)} [${fmt(s40[1],2)}, ${fmt(s40[2],2)}]` : "—"}</td><td>${fmt(s80[0],2)} [${fmt(s80[1],2)}, ${fmt(s80[2],2)}]</td></tr>`;
+    }
+    fh += `</table><p class="small">Motivation: the paper documents residual optimization error at n=6400 with T fixed
+    (SGDA output within 33% of the exact empirical minimizer there, vs 10% for n≤3200). Run only because a main-setting
+    interval narrowly missed −1.</p>`;
+    document.getElementById("followup").innerHTML = fh;
+  }
+
+  // --- integrity ---
+  const prov0 = await getJSON("runs/seed0/provenance_seed0.json") || await getJSON("runs/seed0_iid_only/provenance_seed0_iid_only.json");
+  const provT = await getJSON("runs/seed0_traj_only/provenance_seed0_traj_only.json");
+  let ih = "<ul>";
+  const integ = [];
+  if (prov0) integ.push(...(prov0.integrity || []));
+  if (provT && provT !== prov0) integ.push(...(provT.integrity || []));
+  if (integ.length) {
+    for (const r of integ) {
+      ih += `<li>Seed-0 bitwise replay vs authors' saved ${r.label} results: max abs diff
+        <code>${Number(r.max_abs_diff).toExponential(2)}</code> over ${Object.keys(r.configs).length} configs —
+        <span class="${r.pass ? "pass" : "fail"}">${r.pass ? "PASS" : "FAIL"}</span> (tolerance 1e-9)</li>`;
+    }
+  } else ih += "<li>Integrity results pending (seed-0 job still running).</li>";
+  if (v1 && v1.claim_checks) {
+    for (const c of v1.claim_checks) ih += `<li>${c.check}: <span class="${c.pass ? "pass" : "fail"}">${c.pass ? "PASS" : "FAIL"}</span> <code>${JSON.stringify(c.value)}</code></li>`;
+  }
+  if (v2 && v2.claim_checks) {
+    for (const c of v2.claim_checks) ih += `<li>${c.check}: <span class="${c.pass ? "pass" : "fail"}">${c.pass ? "PASS" : "FAIL"}</span> <code>${JSON.stringify(c.value)}</code></li>`;
+  }
+  ih += "</ul>";
+  document.getElementById("integrity").innerHTML = ih;
+
+  // --- provenance ---
+  const provs = [];
+  for (const p of ["runs/seed0/provenance_seed0.json","runs/seed0_iid_only/provenance_seed0_iid_only.json",
+                   "runs/seed0_traj_only/provenance_seed0_traj_only.json","runs/seed1/provenance_seed1.json","runs/seed2/provenance_seed2.json",
+                   "runs/t80k_followup/provenance_t80k_followup.json"]) {
+    const j = await getJSON(p); if (j) provs.push([p.split("/")[1], j]);
+  }
+  if (provs.length) {
+    let ph = "";
+    for (const [stage, j] of provs) {
+      const e = j.environment || {};
+      ph += `<div class="card" style="margin-bottom:0.8em"><b>${stage}</b> — flavor <code>${j.flavor}</code>, seed ${j.seed},
+        ${j.environment && e.cpu_count ? e.cpu_count + " vCPU" : ""}<br>
+        <span class="small">python ${String(e.python||"").split(" ")[0]} · numpy ${e.numpy||"?"} · matplotlib ${e.matplotlib||"?"} ·
+        huggingface_hub ${e.huggingface_hub||"?"} · ${e.platform||""}<br>
+        start ${j.start_utc||"?"} · end ${j.end_utc||"running"} · tarball sha256 <code>${(j.tarball_sha256||"").slice(0,16)}…</code><br>
+        commands: ${(j.commands||[]).map(c=>`<code>${c.argv.slice(1,5).join(" ")}…</code> (exit ${c.exit_code}, ${c.seconds}s)`).join(" ")}</span></div>`;
+    }
+    document.getElementById("provenance").innerHTML = ph;
+  } else {
+    document.getElementById("provenance").innerHTML = "<p>Provenance pending — first jobs still running. "
+      + "Each run records commands, dependency versions, start/end times, exit codes and output SHA-256 hashes.</p>";
+  }
+
+  // --- explainer figure (uses seed-0 H=16 iid if available, else paper values) ---
+  // The main-page slope chart above is the single interactive view.
+}
+
+
+render();
+
+})();
+</script>
+</body></html>

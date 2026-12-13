@@ -27,7 +27,7 @@ papers/
   2508.18741-soft-brm/        Statistical reproduction and checks
 ```
 
-This repository keeps source code, small fixed manifests, configuration, and documentation. Large results, full logs, checkpoints, Space pages, and agent traces are hosted on Hugging Face and linked from the paper READMEs. The archived MemSkill project is outside this five-paper submission.
+This repository keeps source code, small fixed manifests, configuration, documentation, and each Space's page source in its paper folder under `space/`. The live Spaces, large results, full logs, checkpoints, and agent traces are hosted on Hugging Face and linked from the paper READMEs. The archived MemSkill project is outside this five-paper submission.
 
 ## Reproducibility and interpretation
 

@@ -1,0 +1,75 @@
+:root { --theme-accent: #cdb6ff; }
+/* Shared visual language for the five research explainers. Accent is set per paper. */
+:root {
+  color-scheme: dark;
+  --bg: #292929;
+  --paper: #343438;
+  --card: #343438;
+  --ink: #f7f4ef;
+  --muted: #c9c8c5;
+  --line: #57575d;
+  --blue: var(--theme-accent);
+  --green: var(--theme-accent);
+  --teal: var(--theme-accent);
+  --accent: var(--theme-accent);
+  --navy: #292929;
+  --mint: #3b4843;
+  --soft: #353f39;
+  --amber: #54432d;
+  --green-bg: #354b40;
+  --amber-bg: #4a3d2e;
+  --red-bg: #4a3537;
+  --mut: #c9c8c5;
+  --grid: #57575d;
+  --ok: #8ce2b9;
+  --bad: #ff9d9d;
+  --warn: #ffd08b;
+}
+html, body { background: #292929 !important; color: var(--ink) !important; }
+body { color-scheme: dark; }
+header, footer, .band { background: #292929 !important; color: var(--ink) !important; border-color: var(--line) !important; }
+a, nav a, footer a { color: var(--theme-accent) !important; }
+a:hover { color: #fff !important; }
+p, li, dd, figcaption, .muted, .fine, .lead, .intro, .caption, .explain, .hero-note p, .card p, .verdict p, .evidence-body p, .status, .key span, .legend, td small, th small { color: var(--muted) !important; }
+small, .summary span, .source-note, .stat-sub { color: var(--muted) !important; }
+h1, h2, h3, h4, strong, dt, th, .brand, .readout strong { color: var(--ink) !important; }
+h1 em, h2 em, .eyebrow, .kicker, .label, .brand span { color: var(--theme-accent) !important; }
+.card, figure, details, .abstract, .hero-note, .verdict, .evidence, .table-wrap, .tablebox, .sub-wrap, .readout, .stage, .method-visual, .result-cell, .key div, .status, .note, .compact-verdict, .hero-card, .links a, .diagram, .paper, .fact, .story-display, .glossary, .check, .toc a, .callout, .warning, .figure-box, .table-shell, .summary .card, .source-note, .stat-box, .meter-wrap, .quick-links, .status-pill {
+  background: #343438 !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+  box-shadow: none !important;
+}
+.verdict-card, .badge, .hero-card b { background: #454039 !important; border-color: #746249 !important; color: #ffe0a5 !important; }
+table, tbody, tr { background: #343438 !important; color: var(--ink) !important; }
+tbody tr:nth-child(even), tbody tr:hover { background: #39393f !important; }
+thead, thead th, .sub-table thead th { background: #404046 !important; color: var(--ink) !important; }
+th { background: #404046 !important; }
+th, td, .sub-table th, .sub-table td { border-color: var(--line) !important; }
+code, .sub-table code { background: #414147 !important; color: #e5e8ff !important; }
+pre { background: #343438 !important; color: var(--ink) !important; border-color: var(--line) !important; }
+.banner.ok, .banner.bad, .banner.warn { background: #39393e !important; color: var(--ink) !important; }
+.track { background: #55565d !important; }
+.meter-track { background: #55565d !important; }
+.meter-fill { background: var(--theme-accent) !important; }
+nav a { background-color: transparent !important; }
+button, select, input, .choices button, .method-buttons button, .step-buttons button {
+  background: #3c3c42 !important;
+  color: var(--ink) !important;
+  border-color: #686870 !important;
+}
+button:hover, .choices button:hover { border-color: var(--theme-accent) !important; }
+button[aria-pressed="true"], .choices button.active, .method-buttons button[aria-pressed="true"], .step-buttons button[aria-pressed="true"] {
+  background: var(--theme-accent) !important;
+  border-color: var(--theme-accent) !important;
+  color: #1d2020 !important;
+}
+.cta, .button, .report-cta { background: var(--theme-accent) !important; border-color: var(--theme-accent) !important; color: #1b2020 !important; }
+.cta:hover, .button:hover, .report-cta:hover { background: #fff !important; color: #1b2020 !important; }
+.links a { color: var(--theme-accent) !important; }
+.skip:focus { background: #343438 !important; color: #fff !important; }
+.skip { background: #343438 !important; }
+hr, .deep, .evidence-body { border-color: var(--line) !important; }
+::selection { background: var(--theme-accent); color: #1b2020; }
+:focus-visible { outline: 3px solid var(--theme-accent) !important; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }

@@ -18,3 +18,5 @@ The environment record does not capture the exact executed Torch and Transformer
 ## Live Hugging Face Space
 
 https://huggingface.co/spaces/bhanu13/2604.25917-recursivemas-repro
+
+The [Space page source](space/index.html) includes the switchable communication diagram and inline pilot evidence.

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 355" role="img" aria-labelledby="title desc">
+  <title id="title">Paper protocol compared with our pilot</title>
+  <desc id="desc">The paper Table 2 used task-specific training, five independent runs, full benchmark evaluation, and reported accuracy, runtime, and token usage. Our validated pilot used released reference checkpoints and base models, seed zero, five MATH500 plus five MBPP+ examples per arm, and measured correctness but not token savings. The two sets of results should not be treated as like-for-like estimates.</desc>
+  <style>text{font-family:Inter,Arial,sans-serif;fill:#f7f4ef}.k{font-size:13px;letter-spacing:2px;font-weight:800;fill:#afc1ff}.h{font-size:27px;font-weight:800}.t{font-size:20px;font-weight:800}.row{font-size:16px}.foot{font-size:16px;font-weight:800;fill:#ffd08b}</style>
+  <rect width="1120" height="355" rx="24" fill="#343438"/>
+  <text x="30" y="37" class="k">FIGURE 2 · STUDY SCOPE</text><text x="30" y="76" class="h">Why our pilot cannot confirm Table 2</text>
+  <rect x="30" y="102" width="512" height="199" rx="17" fill="#3b3b42" stroke="#676b73"/>
+  <rect x="578" y="102" width="512" height="199" rx="17" fill="#39453f" stroke="#676b73"/>
+  <text x="55" y="138" class="t">Paper · Table 2, Light r = 3</text>
+  <text x="55" y="175" class="row">• Task-specific training</text><text x="55" y="203" class="row">• Mean of five independent runs</text><text x="55" y="231" class="row">• Full benchmark evaluation</text><text x="55" y="259" class="row">• Accuracy, runtime and tokens</text>
+  <text x="603" y="138" class="t">Our validated pilot · seed 0</text>
+  <text x="603" y="175" class="row">• Released checkpoints + text base models</text><text x="603" y="203" class="row">• One run, five examples per dataset</text><text x="603" y="231" class="row">• 20 task-arm predictions in total</text><text x="603" y="259" class="row">• Correctness; token savings not measured</text>
+  <text x="30" y="335" class="foot">Use the paper results as context, not as a matched estimate for this small pilot.</text>
+</svg>

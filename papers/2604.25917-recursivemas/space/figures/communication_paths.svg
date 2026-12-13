@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 410" role="img" aria-labelledby="title desc">
+  <title id="title">Two ways for three AI agents to communicate</title>
+  <desc id="desc">Both methods use a Planner, Critic, and Solver for three rounds. The text baseline passes readable written messages between agents. RecursiveMAS passes hidden numerical states through trained RecursiveLink modules. The final solver answer is decoded to text after the last round. This is a conceptual diagram, not a measured token chart.</desc>
+  <style>text{font-family:Inter,Arial,sans-serif;fill:#f7f4ef}.k{font-size:13px;letter-spacing:2px;font-weight:800;fill:#afc1ff}.h{font-size:28px;font-weight:800}.lane{font-size:17px;font-weight:800}.agent{font-size:18px;font-weight:800}.small{font-size:14px;fill:#c9c8c5}.label{font-size:13px;font-weight:800;fill:#afc1ff}.end{font-size:16px;font-weight:800;fill:#80d8ac}</style>
+  <rect width="1120" height="410" rx="24" fill="#343438"/>
+  <text x="30" y="36" class="k">FIGURE 1 · COMMUNICATION PATH</text><text x="30" y="76" class="h">Same roles and rounds. Different hand-offs.</text>
+  <rect x="30" y="103" width="1060" height="122" rx="18" fill="#3b3b42" stroke="#676b73"/>
+  <rect x="30" y="243" width="1060" height="122" rx="18" fill="#39453f" stroke="#676b73"/>
+  <text x="52" y="132" class="lane">Text baseline</text><text x="52" y="271" class="lane">RecursiveMAS</text>
+  <g fill="#3b3b42" stroke="#676b73" stroke-width="2">
+    <rect x="242" y="145" width="158" height="53" rx="12"/><rect x="482" y="145" width="158" height="53" rx="12"/><rect x="722" y="145" width="158" height="53" rx="12"/>
+    <rect x="242" y="284" width="158" height="53" rx="12"/><rect x="482" y="284" width="158" height="53" rx="12"/><rect x="722" y="284" width="158" height="53" rx="12"/>
+  </g>
+  <g class="agent" text-anchor="middle"><text x="321" y="178">Planner</text><text x="561" y="178">Critic</text><text x="801" y="178">Solver</text><text x="321" y="317">Planner</text><text x="561" y="317">Critic</text><text x="801" y="317">Solver</text></g>
+  <g stroke="#afc1ff" stroke-width="3" fill="none"><path d="M400 171h82m158 0h82"/><path d="m474 165 8 6-8 6m240-12 8 6-8 6"/></g>
+  <g stroke="#80d8ac" stroke-width="3" fill="none"><path d="M400 310h82m158 0h82"/><path d="m474 304 8 6-8 6m240-12 8 6-8 6"/></g>
+  <text x="441" y="160" text-anchor="middle" class="label">words</text><text x="681" y="160" text-anchor="middle" class="label">words</text>
+  <text x="441" y="297" text-anchor="middle" class="label">link</text><text x="681" y="297" text-anchor="middle" class="label">link</text>
+  <text x="900" y="167" class="small">repeat × 3</text><text x="900" y="306" class="small">repeat × 3</text>
+  <text x="242" y="216" class="small">Readable intermediate messages</text>
+  <text x="242" y="355" class="small">Intermediate numerical states are not readable sentences</text>
+  <text x="30" y="396" class="end">Only the final RecursiveMAS answer is decoded into text after the last round.</text>
+</svg>
